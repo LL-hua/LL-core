@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>LL.Core</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Liu Jianhua (LL)</Authors>
+    <Description>公路平纵横测量算量、多期收方、结构层拓扑及纯托管 DXF/矢量 PDF 核心算法库</Description>
+    <RepositoryType>git</RepositoryType>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+    <PackageReference Include="IndexRange" Version="1.0.3" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('Resources/HZ.SHX')">
+    <EmbeddedResource Include="Resources/HZ.SHX" LogicalName="HZ.SHX" />
+  </ItemGroup>
+</Project>

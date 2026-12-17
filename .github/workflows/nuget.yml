@@ -1,0 +1,29 @@
+name: Pack and Publish LL.Core NuGet
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  pack-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Pack NuGet Package
+        run: dotnet pack LL.Core.csproj -c Release -p:PackageVersion=1.0.0 -o ./nupkg
+      - name: Upload .nupkg to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: LL.Core NuGet Latest (v1.0.0)
+          files: ./nupkg/*.nupkg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
